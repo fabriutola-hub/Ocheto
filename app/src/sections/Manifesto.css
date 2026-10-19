@@ -1,0 +1,357 @@
+.ocheto-story {
+  --story-paper: #f8f5ed;
+  --story-sand: #e9e3d4;
+  --story-ink: #39382b;
+  --story-caramel: #cba77e;
+  position: relative;
+  overflow: hidden;
+  background: var(--story-paper);
+  color: var(--story-ink);
+  padding: 72px 0 48px;
+  scroll-margin-top: 90px;
+}
+
+.ocheto-story__inner {
+  width: min(1280px, calc(100% - 112px));
+  margin-inline: auto;
+}
+
+.ocheto-story__masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #39382b24;
+}
+
+.ocheto-story__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ocheto-story__eyebrow svg {
+  width: 25px;
+  height: 25px;
+  color: var(--ocheto-surface-green);
+}
+
+.ocheto-story__origin {
+  color: #706e61;
+  font-size: 12px;
+}
+
+.ocheto-story__composition {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: 48px 0 56px;
+}
+
+.ocheto-story__copy {
+  min-width: 0;
+  padding-bottom: 10px;
+}
+
+.ocheto-story__overline {
+  margin-bottom: 22px;
+  color: #706e61;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.ocheto-story__title {
+  margin: 0 0 35px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(52px, 5.7vw, 82px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
+  font-variation-settings: 'SOFT' 35, 'WONK' 1;
+}
+
+.ocheto-story__accent {
+  display: inline-block;
+  position: relative;
+  color: var(--ocheto-surface-green);
+  font-style: italic;
+  font-weight: 450;
+}
+
+.ocheto-story__accent svg {
+  position: absolute;
+  left: -2%;
+  bottom: -14px;
+  width: 105%;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.ocheto-story__description {
+  max-width: 410px;
+  font-size: 16px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.ocheto-story__description--secondary {
+  margin-top: 14px;
+  color: #706e61;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.ocheto-story__signature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: #5a7050;
+}
+
+.ocheto-story__signature span {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+}
+
+.ocheto-story__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 30px;
+  padding: 8px 8px 8px 24px;
+  border: 1px solid var(--ocheto-surface-green);
+  border-radius: 999px;
+  background: var(--ocheto-surface-green);
+  color: #172712;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.ocheto-story__cta-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--story-paper);
+  color: var(--story-ink);
+}
+
+.ocheto-story__cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #65975325;
+}
+
+.ocheto-story__cta-icon svg {
+  transition: transform 220ms ease;
+}
+
+.ocheto-story__cta:hover svg {
+  transform: rotate(45deg);
+}
+
+.ocheto-story__cta:focus-visible,
+.ocheto-story__places-link:focus-visible {
+  outline: 2px solid var(--story-ink);
+  outline-offset: 5px;
+}
+
+.ocheto-story__figure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0 18px;
+}
+
+.ocheto-story__figure-note {
+  display: block;
+  padding-left: 14%;
+  color: #706e61;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.ocheto-cafe {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ocheto-story__caption {
+  position: relative;
+  width: fit-content;
+  margin: -8px auto 0;
+  color: #5a7050;
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+}
+
+.ocheto-story__caption svg {
+  position: absolute;
+  bottom: 12px;
+  right: -62px;
+  width: 52px;
+  height: 34px;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ocheto-story__places {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  border-top: 1px solid #39382b24;
+  padding-top: 30px;
+}
+
+.ocheto-story__places-intro {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-shrink: 0;
+}
+
+.ocheto-story__places-number {
+  color: var(--ocheto-surface-green);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 64px;
+  font-weight: 350;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.ocheto-story__places-intro p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #706e61;
+}
+
+.ocheto-story__places-intro strong {
+  font-weight: 500;
+  color: var(--story-ink);
+}
+
+.ocheto-story__neighborhoods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ocheto-story__neighborhoods li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.ocheto-story__neighborhoods svg {
+  color: var(--ocheto-surface-green);
+}
+
+.ocheto-story__places-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-block: 6px;
+  border-bottom: 1px solid #39382b55;
+  font-size: 12px;
+  transition: color 180ms ease;
+}
+
+.ocheto-story__places-link:hover {
+  color: var(--ocheto-surface-green);
+}
+
+.ocheto-cafe__steam {
+  animation: ocheto-cafe-steam 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ocheto-cafe-steam {
+  0%, 100% { transform: translateY(1px); opacity: 0.6; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+@media (min-width: 1600px) {
+  .ocheto-story { padding-top: 88px; }
+}
+
+@media (max-width: 1100px) {
+  .ocheto-story__inner { width: calc(100% - 72px); }
+  .ocheto-story__composition { gap: 20px; }
+  .ocheto-story__places { gap: 20px; }
+  .ocheto-story__neighborhoods { gap: 10px 15px; }
+}
+
+@media (max-width: 800px) {
+  .ocheto-story { padding: 48px 0 36px; }
+  .ocheto-story__inner { width: calc(100% - 48px); max-width: 580px; }
+  .ocheto-story__composition { grid-template-columns: 1fr; gap: 38px; padding: 36px 0 34px; }
+  .ocheto-story__copy { padding-bottom: 0; }
+  .ocheto-story__title { font-size: clamp(52px, 9.5vw, 70px); }
+  .ocheto-story__description { max-width: 440px; }
+  .ocheto-story__figure { width: min(100%, 470px); margin-inline: auto; }
+  .ocheto-story__places { flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+  .ocheto-story__neighborhoods { justify-content: flex-start; }
+  .ocheto-story__places-link { margin-left: auto; }
+}
+
+@media (max-width: 480px) {
+  .ocheto-story__inner { width: calc(100% - 40px); }
+  .ocheto-story__masthead { gap: 10px; padding-bottom: 18px; }
+  .ocheto-story__eyebrow { gap: 8px; font-size: 9px; letter-spacing: 0.13em; }
+  .ocheto-story__eyebrow svg { width: 20px; height: 20px; }
+  .ocheto-story__origin { font-size: 10px; }
+  .ocheto-story__overline { font-size: 9px; letter-spacing: 0.15em; margin-bottom: 20px; }
+  .ocheto-story__title { font-size: clamp(47px, 12.8vw, 60px); }
+  .ocheto-story__description { font-size: 14px; line-height: 1.85; }
+  .ocheto-story__description--secondary { font-size: 13px; }
+  .ocheto-story__signature { margin-top: 16px; }
+  .ocheto-story__signature span { font-size: 22px; }
+  .ocheto-story__cta { margin-top: 23px; }
+  .ocheto-story__composition { gap: 30px; }
+  .ocheto-story__figure-note { font-size: 9px; }
+  .ocheto-story__caption { font-size: 22px; }
+  .ocheto-story__caption svg { right: -38px; width: 33px; }
+  .ocheto-story__places { display: grid; grid-template-columns: 1fr; gap: 20px; padding-top: 25px; }
+  .ocheto-story__places-number { font-size: 58px; }
+  .ocheto-story__neighborhoods { gap: 24px; }
+  .ocheto-story__places-link { justify-self: start; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocheto-cafe__steam { animation: none; }
+  .ocheto-story__cta,
+  .ocheto-story__cta-icon svg,
+  .ocheto-story__places-link { transition: none; }
+  .ocheto-story__cta:hover,
+  .ocheto-story__cta:hover svg { transform: none; }
+}

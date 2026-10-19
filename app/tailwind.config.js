@@ -5,6 +5,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'ocheto-surface-green': 'var(--ocheto-surface-green)',
+        'ocheto-green': Object.fromEntries(
+          [100, 300, 400, 500, 600, 700, 800, 900, 950].map((shade) => [
+            shade,
+            `hsl(var(--ocheto-green-${shade}) / <alpha-value>)`,
+          ]),
+        ),
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -58,13 +65,13 @@ module.exports = {
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        soft: "0 4px 20px -4px hsla(122, 40%, 12%, 0.08)",
-        lift: "0 18px 40px -12px hsla(122, 40%, 12%, 0.18)",
-        glow: "0 8px 28px hsla(123, 62%, 20%, 0.28)",
+        soft: "0 4px 20px -4px hsl(var(--ocheto-green-900) / 0.08)",
+        lift: "0 18px 40px -12px hsl(var(--ocheto-green-900) / 0.18)",
+        glow: "0 8px 28px hsl(var(--ocheto-green-700) / 0.28)",
         'glow-gold': "0 14px 44px -10px hsla(42, 82%, 52%, 0.45)",
-        'glow-green': "0 14px 44px -8px hsla(123, 62%, 20%, 0.5)",
+        'glow-green': "0 14px 44px -8px hsl(var(--ocheto-green-700) / 0.5)",
         'inset-line': "inset 0 1px 0 0 rgb(255 255 255 / 0.12)",
-        'deep': "0 40px 90px -28px hsla(116, 32%, 7%, 0.55)",
+        'deep': "0 40px 90px -28px hsl(var(--ocheto-green-950) / 0.55)",
         'card-float': "0 30px 70px -24px hsla(18, 42%, 11%, 0.4), 0 2px 8px -2px hsla(18, 42%, 11%, 0.08)",
       },
       fontFamily: {

@@ -4,6 +4,7 @@ import ProductCard from '@/shared/ProductCard';
 import { CATEGORIES } from '@/data';
 import { getFilteredProducts } from '@/pages/Menu';
 import type { MenuCategoryFilter } from '@/pages/Menu';
+import { useContent } from '@/context/ContentContext';
 
 interface MenuGridProps {
   activeCategory: MenuCategoryFilter;
@@ -49,7 +50,8 @@ function getCategoryLabel(filter: MenuCategoryFilter): string {
 }
 
 export default function MenuGrid({ activeCategory }: MenuGridProps) {
-  const products = getFilteredProducts(activeCategory);
+  const { products: catalog } = useContent();
+  const products = getFilteredProducts(activeCategory, catalog);
   const categoryLabel = getCategoryLabel(activeCategory);
   const hasProducts = products.length > 0;
 

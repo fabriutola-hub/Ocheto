@@ -22,7 +22,7 @@
  * ------
  * Surfaces: cream-50 #F5F0E8 | cream-100 #F0E9DB | paper white #FAF7F0
  * Ink: coffee-950 #1A100C | coffee-900 #241610
- * Brand green: green-950 #0F1A0F | green-900 #152415 | green-700 #1B5E20 | green-600 #2E7D32
+ * Brand green: green-700 #659753; tonal variants are defined in src/index.css.
  * Accent gold: #E8B923 | caramel #D4A574 | berry #B83A3A | matcha #7CB342
  * Radius: buttons pill (9999), cards 1rem–1.25rem, badges full
  * Type: Fraunces (display/serif italic headlines), Inter (body UI), Caveat (hand accent only)
@@ -53,7 +53,7 @@ export const OCHETO_DNA = {
   palette: {
     cream: '#F5F0E8',
     ink: '#1A100C',
-    green: '#1B5E20',
+    green: '#659753',
     gold: '#E8B923',
     caramel: '#D4A574',
   },

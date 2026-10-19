@@ -366,7 +366,7 @@ export default function AboutStory() {
           className="mt-24 sm:mt-32 lg:mt-40 relative overflow-hidden rounded-3xl grain-texture"
           style={{
             background:
-              'linear-gradient(135deg, hsl(var(--ocheto-green-900)) 0%, hsl(var(--ocheto-green-950)) 50%, hsl(var(--ocheto-green-800)) 100%)',
+              'var(--ocheto-surface-green)',
             boxShadow: '0 30px 80px -30px hsl(var(--ocheto-green-950) / 0.5)',
           }}
         >
@@ -376,7 +376,7 @@ export default function AboutStory() {
             className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full opacity-50 pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.25) 0%, transparent 65%)',
+                'none',
               transform: 'translate(30%, -30%)',
             }}
           />
@@ -385,7 +385,7 @@ export default function AboutStory() {
             className="absolute bottom-0 left-0 w-[320px] h-[320px] rounded-full opacity-40 pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle, hsl(var(--ocheto-caramel-500) / 0.18) 0%, transparent 65%)',
+                'none',
               transform: 'translate(-30%, 30%)',
             }}
           />

@@ -17,7 +17,7 @@ import type { MenuCategoryFilter } from '@/pages/Menu';
 interface MenuCategoriesProps {
   activeCategory: MenuCategoryFilter;
   onCategoryChange: (category: MenuCategoryFilter) => void;
-  featuredProduct: Product;
+  featuredProduct?: Product;
 }
 
 interface PillConfig {
@@ -155,7 +155,7 @@ export default function MenuCategories({
                     'group relative shrink-0 inline-flex items-center gap-1.5 sm:gap-2 rounded-full font-semibold transition-all duration-300',
                     'px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm whitespace-nowrap',
                     isActive
-                      ? 'text-ocheto-cream-50 shadow-[0_8px_24px_-8px_rgba(27,94,32,0.55)]'
+                      ? 'text-ocheto-cream-50 shadow-[0_8px_24px_-8px_rgba(101,151,83,0.55)]'
                       : 'text-ocheto-coffee-900 hover:text-ocheto-green-700',
                   ].join(' ')}
                   style={
@@ -274,7 +274,7 @@ export default function MenuCategories({
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.div
+            {featuredProduct && (<motion.div
               key={featuredProduct.id}
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -283,6 +283,7 @@ export default function MenuCategories({
             >
               <ProductCard product={featuredProduct} variant="featured" />
             </motion.div>
+            )}
           </AnimatePresence>
         </motion.div>
       </div>

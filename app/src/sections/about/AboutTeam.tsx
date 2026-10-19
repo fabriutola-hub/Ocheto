@@ -1,6 +1,7 @@
 import { motion, type Variants } from 'framer-motion';
 import { Coffee, Heart } from 'lucide-react';
 import { TEAM } from '@/data';
+import { useContent } from '@/context/ContentContext';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -160,6 +161,7 @@ function TeamCard({ member, index }: TeamCardProps) {
 }
 
 export default function AboutTeam() {
+  const { team: TEAM } = useContent();
   return (
     <section
       id="about-team"

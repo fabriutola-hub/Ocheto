@@ -19,6 +19,7 @@ import {
   Heart,
 } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/data';
+import { requireSupabase } from '@/lib/supabase';
 
 const HEADER_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -399,6 +400,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Partial<FormFields>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validateEmail = (value: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -419,25 +421,24 @@ export default function ContactForm() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting || isSuccess) return;
     if (!validate()) return;
 
     setIsSubmitting(true);
-
-    window.setTimeout(() => {
-      // eslint-disable-next-line no-console
-      console.log('Contact form submission:', fields);
-      setIsSubmitting(false);
+    setSubmitError('');
+    try {
+      const { error } = await requireSupabase().from('contact_messages').insert({ nombre: fields.nombre.trim(), email: fields.email.trim(), asunto: fields.asunto, mensaje: fields.mensaje.trim() });
+      if (error) throw error;
       setIsSuccess(true);
-
-      window.setTimeout(() => {
-        setIsSuccess(false);
-        setFields({ nombre: '', email: '', asunto: '', mensaje: '' });
-        setErrors({});
-      }, 3000);
-    }, 650);
+      setFields({ nombre: '', email: '', asunto: '', mensaje: '' });
+      setErrors({});
+    } catch {
+      setSubmitError('No pudimos enviar tu mensaje. Inténtalo de nuevo en un momento.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const updateField = (key: keyof FormFields, value: string) => {
@@ -620,6 +621,7 @@ export default function ContactForm() {
                       required
                     />
 
+                    {submitError && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{submitError}</p>}
                     {/* Submit */}
                     <motion.div
                       custom={4}
@@ -694,7 +696,7 @@ export default function ContactForm() {
                     className="relative flex flex-col items-center text-center px-6 py-14 sm:py-20 rounded-3xl overflow-hidden"
                     style={{
                       background:
-                        'linear-gradient(135deg, hsl(var(--ocheto-green-900)) 0%, hsl(var(--ocheto-green-800)) 100%)',
+                        'var(--ocheto-surface-green)',
                       boxShadow:
                         '0 30px 70px -20px hsl(var(--ocheto-green-950) / 0.5)',
                     }}
@@ -705,7 +707,7 @@ export default function ContactForm() {
                       className="absolute -top-20 -right-20 w-80 h-80 rounded-full pointer-events-none"
                       style={{
                         background:
-                          'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.25) 0%, transparent 70%)',
+                          'none',
                       }}
                     />
 

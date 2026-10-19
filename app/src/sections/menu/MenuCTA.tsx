@@ -306,7 +306,7 @@ export default function MenuCTA() {
               >
                 <Link
                   to="/contacto"
-                  className="group relative inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 rounded-full font-bold text-sm sm:text-base overflow-hidden shadow-[0_10px_30px_-10px_rgba(27,94,32,0.45)] hover:shadow-[0_18px_40px_-12px_rgba(27,94,32,0.55)] transition-shadow duration-300"
+                  className="group relative inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 sm:px-8 sm:py-4 rounded-full font-bold text-sm sm:text-base overflow-hidden shadow-[0_10px_30px_-10px_rgba(101,151,83,0.45)] hover:shadow-[0_18px_40px_-12px_rgba(101,151,83,0.55)] transition-shadow duration-300"
                   style={{
                     background:
                       'linear-gradient(135deg, hsl(var(--ocheto-green-700)) 0%, hsl(var(--ocheto-green-600)) 100%)',

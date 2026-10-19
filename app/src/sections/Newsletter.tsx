@@ -140,7 +140,7 @@ function MemberCard() {
       className="relative w-full max-w-[340px] mx-auto aspect-[1.586/1] rounded-2xl overflow-hidden shadow-[0_30px_70px_-20px_rgba(0,0,0,0.5)]"
       style={{
         background:
-          'linear-gradient(135deg, hsl(var(--ocheto-green-950)) 0%, hsl(var(--ocheto-green-800)) 60%, hsl(var(--ocheto-green-700)) 100%)',
+          'var(--ocheto-surface-green)',
       }}
     >
       {/* Inner glow */}
@@ -149,7 +149,7 @@ function MemberCard() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 80% 60% at 100% 0%, hsl(var(--ocheto-gold-500) / 0.25) 0%, transparent 60%)',
+            'none',
         }}
       />
 
@@ -398,10 +398,10 @@ export default function Newsletter() {
           whileInView="show"
           viewport={{ once: true, margin: '-80px' }}
           variants={cardContainer}
-          className="relative max-w-5xl mx-auto rounded-3xl overflow-hidden grain-texture"
+          className="relative max-w-5xl mx-auto rounded-3xl overflow-hidden"
           style={{
             background:
-              'linear-gradient(135deg, hsl(var(--ocheto-green-900)) 0%, hsl(var(--ocheto-green-950)) 50%, hsl(var(--ocheto-green-800)) 100%)',
+              'var(--ocheto-surface-green)',
             boxShadow:
               '0 40px 100px -30px hsl(var(--ocheto-green-950) / 0.5), 0 0 0 1px hsl(var(--ocheto-gold-500) / 0.15)',
           }}
@@ -412,7 +412,7 @@ export default function Newsletter() {
             className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none opacity-40"
             style={{
               background:
-                'radial-gradient(circle at top right, hsl(var(--ocheto-gold-500) / 0.25) 0%, transparent 60%)',
+                'none',
               transform: 'translate(30%, -30%)',
             }}
           />
@@ -421,7 +421,7 @@ export default function Newsletter() {
             className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none opacity-30"
             style={{
               background:
-                'radial-gradient(circle at bottom left, hsl(var(--ocheto-caramel-500) / 0.2) 0%, transparent 60%)',
+                'none',
               transform: 'translate(-30%, 30%)',
             }}
           />

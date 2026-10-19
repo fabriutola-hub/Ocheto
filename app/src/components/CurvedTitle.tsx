@@ -1,11 +1,9 @@
-import { motion } from 'framer-motion';
+import { useId } from 'react';
 
 export default function CurvedTitle() {
+  const titleId = useId();
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+    <div
       className="relative w-full max-w-[340px] sm:max-w-[480px] md:max-w-[600px] lg:max-w-[800px] xl:max-w-[1100px] mx-auto lg:mx-0"
     >
       {/* ===== SVG Curved Text ===== */}
@@ -13,33 +11,36 @@ export default function CurvedTitle() {
         viewBox="0 0 600 320"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto drop-shadow-[0_6px_20px_rgba(0,0,0,0.5)]"
+        className="hero-title__art w-full h-auto"
         overflow="visible"
+        role="img"
+        aria-label="Ocheto Vibes"
       >
         <defs>
           {/* Desktop curves — shifted left */}
           <path
-            id="curve-top-desktop"
+            id={`${titleId}-top-desktop`}
             d="M 0 130 Q 250 70 500 130"
           />
           <path
-            id="curve-bottom-desktop"
+            id={`${titleId}-bottom-desktop`}
             d="M 0 220 Q 250 280 500 220"
           />
           {/* Mobile curves — centered in viewBox */}
           <path
-            id="curve-top-mobile"
+            id={`${titleId}-top-mobile`}
             d="M 50 130 Q 300 70 550 130"
           />
           <path
-            id="curve-bottom-mobile"
+            id={`${titleId}-bottom-mobile`}
             d="M 50 220 Q 300 280 550 220"
           />
         </defs>
 
         {/* Desktop version — sits to the left */}
-        <g className="hidden lg:block">
+        <g className="hero-title__desktop hidden lg:block" aria-hidden="true">
           <text
+            className="hero-title__row"
             style={{
               fontFamily: "'Fraunces', serif",
               fontSize: '150px',
@@ -49,7 +50,7 @@ export default function CurvedTitle() {
             }}
           >
             <textPath
-              href="#curve-top-desktop"
+              href={`#${titleId}-top-desktop`}
               startOffset="50%"
               textAnchor="middle"
             >
@@ -57,6 +58,7 @@ export default function CurvedTitle() {
             </textPath>
           </text>
           <text
+            className="hero-title__row"
             style={{
               fontFamily: "'Fraunces', serif",
               fontSize: '90px',
@@ -66,7 +68,7 @@ export default function CurvedTitle() {
             }}
           >
             <textPath
-              href="#curve-bottom-desktop"
+              href={`#${titleId}-bottom-desktop`}
               startOffset="50%"
               textAnchor="middle"
             >
@@ -76,8 +78,9 @@ export default function CurvedTitle() {
         </g>
 
         {/* Mobile version — centered */}
-        <g className="lg:hidden">
+        <g className="hero-title__mobile lg:hidden" aria-hidden="true">
           <text
+            className="hero-title__row"
             style={{
               fontFamily: "'Fraunces', serif",
               fontSize: '150px',
@@ -87,7 +90,7 @@ export default function CurvedTitle() {
             }}
           >
             <textPath
-              href="#curve-top-mobile"
+              href={`#${titleId}-top-mobile`}
               startOffset="50%"
               textAnchor="middle"
             >
@@ -95,6 +98,7 @@ export default function CurvedTitle() {
             </textPath>
           </text>
           <text
+            className="hero-title__row"
             style={{
               fontFamily: "'Fraunces', serif",
               fontSize: '90px',
@@ -104,7 +108,7 @@ export default function CurvedTitle() {
             }}
           >
             <textPath
-              href="#curve-bottom-mobile"
+              href={`#${titleId}-bottom-mobile`}
               startOffset="50%"
               textAnchor="middle"
             >
@@ -113,6 +117,6 @@ export default function CurvedTitle() {
           </text>
         </g>
       </svg>
-    </motion.div>
+    </div>
   );
 }

@@ -6,9 +6,7 @@ import {
   type Variants,
 } from 'framer-motion';
 import { Coffee, Sparkles } from 'lucide-react';
-import { PRODUCTS } from '@/data';
-
-const PRODUCTS_COUNT = PRODUCTS.length;
+import { useContent } from '@/context/ContentContext';
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -116,6 +114,8 @@ function CoffeeBean({
 }
 
 export default function MenuHero() {
+  const { products } = useContent();
+  const PRODUCTS_COUNT = products.length;
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -129,7 +129,7 @@ export default function MenuHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-[50vh] sm:min-h-[60vh] overflow-hidden bg-ocheto-green-950"
+      className="relative w-full min-h-[50vh] sm:min-h-[60vh] overflow-hidden bg-ocheto-surface-green"
       aria-label="Hero del menú"
     >
       {/* ===== Parallax background ===== */}
@@ -152,7 +152,7 @@ export default function MenuHero() {
         className="absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(135deg, hsl(var(--ocheto-green-950) / 0.86) 0%, hsl(var(--ocheto-green-900) / 0.72) 45%, hsl(var(--ocheto-green-950) / 0.92) 100%)',
+            'var(--ocheto-surface-green)',
         }}
       />
 
@@ -164,7 +164,7 @@ export default function MenuHero() {
         className="absolute top-1/2 right-[8%] -translate-y-1/2 z-[2] w-[55vw] h-[55vw] max-w-[640px] max-h-[640px] rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.28) 0%, hsl(var(--ocheto-caramel-500) / 0.14) 38%, transparent 65%)',
+            'none',
         }}
       />
       <motion.div
@@ -174,7 +174,7 @@ export default function MenuHero() {
         className="absolute top-[20%] left-[6%] z-[2] w-[38vw] h-[38vw] max-w-[460px] max-h-[460px] rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle, hsl(var(--ocheto-green-400) / 0.18) 0%, transparent 60%)',
+            'none',
         }}
       />
 

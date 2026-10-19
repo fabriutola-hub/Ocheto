@@ -205,7 +205,7 @@ export default function ContactFAQ() {
   return (
     <section
       id="faq"
-      className="relative w-full overflow-hidden bg-ocheto-green-900 grain-texture section-padding"
+      className="relative w-full overflow-hidden bg-ocheto-surface-green section-padding"
       aria-label="Preguntas frecuentes"
     >
       {/* ===== BACKGROUND DECORATIVE: large faded "?" ===== */}
@@ -260,7 +260,7 @@ export default function ContactFAQ() {
         className="absolute top-1/3 left-1/4 w-[600px] h-[600px] rounded-full pointer-events-none opacity-30 z-[1]"
         style={{
           background:
-            'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.08) 0%, transparent 60%)',
+            'none',
         }}
       />
 
@@ -311,7 +311,7 @@ export default function ContactFAQ() {
                 className="mt-10 relative overflow-hidden rounded-2xl border border-ocheto-cream-50/15 p-5 sm:p-6"
                 style={{
                   background:
-                    'linear-gradient(135deg, hsl(var(--ocheto-green-800)) 0%, hsl(var(--ocheto-green-950)) 100%)',
+                    'var(--ocheto-surface-green)',
                 }}
               >
                 <div
@@ -319,7 +319,7 @@ export default function ContactFAQ() {
                   className="absolute -top-12 -right-12 w-40 h-40 rounded-full pointer-events-none"
                   style={{
                     background:
-                      'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.2) 0%, transparent 70%)',
+                      'none',
                   }}
                 />
                 <div className="relative flex items-start gap-3">
@@ -375,7 +375,7 @@ export default function ContactFAQ() {
               className="rounded-3xl p-6 sm:p-8 lg:p-10 border border-ocheto-cream-50/10"
               style={{
                 background:
-                  'linear-gradient(135deg, hsl(var(--ocheto-green-950) / 0.5) 0%, hsl(var(--ocheto-green-800) / 0.4) 100%)',
+                  'var(--ocheto-surface-green)',
                 backdropFilter: 'blur(12px)',
                 boxShadow:
                   '0 30px 80px -30px hsl(var(--ocheto-green-950) / 0.6)',

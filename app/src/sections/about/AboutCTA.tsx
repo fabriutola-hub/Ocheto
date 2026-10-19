@@ -48,7 +48,7 @@ export default function AboutCTA() {
   return (
     <section
       id="about-cta"
-      className="relative w-full overflow-hidden text-ocheto-cream-50 section-padding"
+      className="relative w-full overflow-hidden bg-ocheto-surface-green text-ocheto-cream-50 section-padding"
     >
       {/* ===== DEEP GREEN BACKGROUND ===== */}
       <div
@@ -56,14 +56,14 @@ export default function AboutCTA() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(135deg, hsl(var(--ocheto-green-950)) 0%, hsl(var(--ocheto-green-900)) 50%, hsl(var(--ocheto-green-950)) 100%)',
+            'var(--ocheto-surface-green)',
         }}
       />
 
       {/* ===== GRAIN TEXTURE ===== */}
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] opacity-[0.15] mix-blend-overlay pointer-events-none"
+        className="absolute inset-0 z-[1] hidden pointer-events-none"
       >
         <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
           <filter id="ctaGrain">
@@ -80,7 +80,7 @@ export default function AboutCTA() {
         className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full pointer-events-none opacity-50"
         style={{
           background:
-            'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.22) 0%, transparent 60%)',
+            'none',
           transform: 'translate(35%, -35%)',
         }}
       />
@@ -89,7 +89,7 @@ export default function AboutCTA() {
         className="absolute bottom-0 left-0 w-[480px] h-[480px] rounded-full pointer-events-none opacity-40"
         style={{
           background:
-            'radial-gradient(circle, hsl(var(--ocheto-caramel-500) / 0.18) 0%, transparent 60%)',
+            'none',
           transform: 'translate(-30%, 30%)',
         }}
       />

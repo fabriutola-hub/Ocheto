@@ -402,7 +402,7 @@ export default function ContactHero() {
       >
         <path
           d="M0,60 L0,30 Q60,10 120,25 T240,30 T360,20 T480,32 T600,18 T720,28 T840,15 T960,30 T1080,22 T1200,30 T1320,18 T1440,28 L1440,60 Z"
-          fill="hsl(var(--ocheto-green-900))"
+          fill="var(--ocheto-surface-green)"
         />
       </svg>
     </section>

@@ -1,0 +1,133 @@
+.ocheto-journey {
+  --journey-paper: #f8f5ed;
+  --journey-sand: #e8e0ce;
+  --journey-ink: #39382b;
+  --journey-copy: #172712;
+  --journey-caramel: #cba77e;
+  --journey-rust: #ad6749;
+  --journey-coffee: #71513c;
+  --journey-last-space: max(500px, calc(100svh - 160px));
+  position: relative;
+  isolation: isolate;
+  padding: 88px 0 56px;
+  background: var(--ocheto-surface-green);
+  color: var(--journey-paper);
+  scroll-margin-top: 82px;
+}
+
+.ocheto-journey__inner { width: min(1280px, calc(100% - 112px)); margin-inline: auto; }
+.ocheto-journey__header { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 64px; padding-bottom: 62px; }
+.ocheto-journey__eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; color: var(--journey-copy); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.ocheto-journey__eyebrow span { color: var(--journey-paper); font-size: 28px; line-height: 1; }
+.ocheto-journey__title { font-family: 'Fraunces', Georgia, serif; font-size: clamp(48px, 5.1vw, 74px); font-weight: 400; line-height: 1.06; letter-spacing: -.045em; word-spacing: .05em; }
+.ocheto-journey__title em { font-weight: 400; }
+.ocheto-journey__intro { max-width: 330px; justify-self: end; padding-bottom: 6px; color: var(--journey-copy); }
+.ocheto-journey__intro > p:first-child { margin-bottom: 13px; font-family: 'Fraunces', Georgia, serif; font-size: 23px; line-height: 1.35; }
+.ocheto-journey__intro > p:nth-child(2) { font-size: 13px; line-height: 1.9; }
+.ocheto-journey__scroll-note { display: inline-flex; align-items: center; gap: 10px; margin-top: 21px; font-size: 10px; font-weight: 500; letter-spacing: .08em; }
+.ocheto-journey__body { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(54px, 8vw, 118px); align-items: start; }
+.ocheto-journey__atelier { position: sticky; top: 108px; min-width: 0; padding-bottom: 18px; }
+.ocheto-journey__paper { padding: 22px 25px 20px; background: var(--journey-paper); color: var(--journey-ink); border-radius: 8px 8px 44px 8px; box-shadow: 7px 9px 0 #17271218; }
+.ocheto-journey__paper-header { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #39382b26; font-size: 9px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.ocheto-journey__paper-total { color: #77766b; margin-left: 5px; }
+.ocheto-journey__canvas { position: relative; height: min(380px, calc(100svh - 330px)); min-height: 235px; }
+.ocheto-journey__scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; }
+.ocheto-journey__scene[hidden] { display: none; }
+.ocheto-process-art { display: block; width: 100%; height: auto; min-height: 0; flex: 1; overflow: visible; }
+.ocheto-journey__scene figcaption { flex-shrink: 0; margin: -3px 0 12px; color: #5c6350; font-family: 'Caveat', cursive; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.25; text-align: center; }
+.ocheto-journey__navigation { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #39382b26; }
+.ocheto-journey__navigation button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #39382b25; border-radius: 50%; color: var(--journey-ink); font-size: 10px; transition: background-color .2s ease, border-color .2s ease; }
+.ocheto-journey__navigation button[aria-current='step'] { border-color: var(--ocheto-surface-green); background: var(--ocheto-surface-green); color: var(--journey-copy); font-weight: 700; }
+.ocheto-journey__navigation button:hover { border-color: var(--ocheto-surface-green); }
+.ocheto-journey__navigation > span { margin-left: auto; padding-left: 10px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 16px; }
+.ocheto-journey__navigation button:focus-visible { outline: 2px solid var(--journey-ink); outline-offset: 3px; }
+.ocheto-journey__atelier-footer { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 22px; color: var(--journey-paper); }
+.ocheto-journey__atelier-footer svg { width: 40px; height: 40px; flex-shrink: 0; }
+.ocheto-journey__atelier-footer p { color: var(--journey-copy); font-size: 10px; line-height: 1.8; }
+.ocheto-journey__atelier-footer p span { font-family: 'Caveat', cursive; font-size: 20px; }
+.ocheto-journey__chapters { position: relative; list-style: none; padding: 0; margin: 0; }
+.ocheto-journey__chapter-list { list-style: none; padding: 0; margin: 0; }
+.ocheto-journey__route { position: absolute; top: 22px; bottom: calc(var(--journey-last-space) - 27px); left: 21px; width: 12px; pointer-events: none; }
+.ocheto-journey__route::before { position: absolute; top: 0; bottom: 0; left: 5px; width: 1px; background: currentColor; opacity: .23; content: ''; }
+.ocheto-journey__route-progress { position: absolute; inset: 0 auto 0 5px; width: 2px; background: currentColor; transform-origin: 50% 0; }
+.ocheto-journey__chapter { display: grid; grid-template-columns: 54px 1fr; gap: 24px; position: relative; min-height: 290px; padding-bottom: 60px; scroll-margin-top: 150px; }
+.ocheto-journey__chapter:last-child { min-height: var(--journey-last-space); padding-bottom: 18px; }
+.ocheto-journey__chapter-number { position: relative; z-index: 1; display: grid; place-items: center; align-self: start; width: 54px; height: 54px; border: 1px solid #f8f5ed85; border-radius: 50%; background: var(--ocheto-surface-green); color: var(--journey-copy); font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-style: italic; }
+.ocheto-journey__chapter[data-current='true'] .ocheto-journey__chapter-number { background: var(--journey-paper); color: var(--journey-ink); }
+.ocheto-journey__chapter-label { padding-top: 3px; margin-bottom: 13px; color: var(--journey-copy); font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.ocheto-journey__chapter h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: clamp(32px, 3vw, 43px); font-weight: 400; line-height: 1.08; letter-spacing: -.035em; }
+.ocheto-journey__subtitle { margin-top: 9px; color: var(--journey-copy); font-family: 'Caveat', cursive; font-size: 25px; line-height: 1.2; }
+.ocheto-journey__description { max-width: 330px; margin-top: 18px; color: var(--journey-copy); font-size: 13px; line-height: 1.95; }
+.ocheto-journey__mobile-art { display: none; }
+.ocheto-journey__footer { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 34px; padding-top: 30px; border-top: 1px solid #f8f5ed55; }
+.ocheto-journey__footer > p { font-family: 'Fraunces', Georgia, serif; font-size: 25px; font-weight: 400; line-height: 1.35; letter-spacing: -.02em; }
+.ocheto-journey__footer > p em { font-weight: 400; }
+.ocheto-journey__cta { display: inline-flex; justify-content: space-between; align-items: center; gap: 30px; padding: 17px 22px; border: 1px solid var(--journey-paper); border-radius: 999px; background: var(--journey-paper); color: var(--journey-ink); font-size: 12px; font-weight: 600; transition: transform .2s ease; }
+.ocheto-journey__cta:hover { transform: translateY(-3px); }
+.ocheto-journey__cta:focus-visible { outline: 2px solid var(--journey-copy); outline-offset: 5px; }
+
+@media (min-width: 1600px) {
+  .ocheto-journey__header { padding-bottom: 76px; }
+  .ocheto-journey__chapter { min-height: 320px; }
+}
+
+@media (max-width: 1100px) {
+  .ocheto-journey__inner { width: calc(100% - 72px); }
+  .ocheto-journey__body { gap: 48px; }
+  .ocheto-journey__header { gap: 40px; }
+  .ocheto-journey__chapter { gap: 18px; }
+  .ocheto-journey__paper { padding-inline: 20px; }
+  .ocheto-journey__navigation > span { font-size: 14px; }
+}
+
+@media (max-width: 899px) {
+  .ocheto-journey { padding: 56px 0 40px; }
+  .ocheto-journey__inner { width: min(580px, calc(100% - 48px)); }
+  .ocheto-journey__header { grid-template-columns: 1fr; gap: 26px; padding-bottom: 48px; }
+  .ocheto-journey__eyebrow { margin-bottom: 20px; }
+  .ocheto-journey__title { font-size: clamp(46px, 7.8vw, 64px); }
+  .ocheto-journey__intro { justify-self: start; max-width: 400px; }
+  .ocheto-journey__intro > p:first-child { font-size: 21px; }
+  .ocheto-journey__scroll-note { margin-top: 15px; }
+  .ocheto-journey__body { display: block; }
+  .ocheto-journey__atelier, .ocheto-journey__route { display: none; }
+  .ocheto-journey__chapter { grid-template-columns: 42px 1fr; gap: 18px; padding-bottom: 44px; min-height: 0; }
+  .ocheto-journey__chapter:last-child { min-height: 0; padding-bottom: 0; }
+  .ocheto-journey__chapter-number { width: 42px; height: 42px; font-size: 17px; background: var(--journey-paper); color: var(--journey-ink); }
+  .ocheto-journey__chapter h3 { font-size: 35px; }
+  .ocheto-journey__description { max-width: 100%; font-size: 14px; }
+  .ocheto-journey__mobile-art { display: block; margin: 24px 0 0; padding: 12px 12px 18px; border-radius: 6px 6px 28px 6px; background: var(--journey-paper); }
+  .ocheto-journey__mobile-art svg { max-height: 280px; }
+  .ocheto-journey__mobile-art figcaption { margin-top: 4px; color: #5c6350; font-family: 'Caveat', cursive; font-size: 20px; text-align: center; line-height: 1.3; }
+  .ocheto-journey__footer { margin-top: 44px; }
+  .ocheto-journey__footer > p { font-size: 23px; }
+}
+
+@media (min-width: 900px) and (max-height: 600px) {
+  .ocheto-journey__atelier { top: 92px; }
+  .ocheto-journey__canvas { min-height: 180px; height: calc(100svh - 300px); }
+  .ocheto-journey__atelier-footer { padding-top: 12px; }
+}
+
+@media (max-width: 480px) {
+  .ocheto-journey__inner { width: calc(100% - 40px); }
+  .ocheto-journey__eyebrow { font-size: 9px; letter-spacing: .16em; }
+  .ocheto-journey__title { font-size: clamp(39px, 10.7vw, 51px); }
+  .ocheto-journey__intro > p:first-child { font-size: 20px; }
+  .ocheto-journey__chapter { grid-template-columns: 35px 1fr; gap: 13px; }
+  .ocheto-journey__chapter-number { width: 35px; height: 35px; font-size: 15px; }
+  .ocheto-journey__chapter-label { padding-top: 0; margin-bottom: 10px; }
+  .ocheto-journey__chapter h3 { font-size: 33px; }
+  .ocheto-journey__subtitle { font-size: 24px; }
+  .ocheto-journey__description { font-size: 13px; line-height: 1.9; }
+  .ocheto-journey__mobile-art { margin-left: -48px; margin-top: 22px; padding: 16px 12px 20px; }
+  .ocheto-journey__mobile-art svg { max-height: 260px; }
+  .ocheto-journey__mobile-art figcaption { font-size: 21px; }
+  .ocheto-journey__footer { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .ocheto-journey__footer > p { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocheto-journey__navigation button, .ocheto-journey__cta { transition: none; }
+  .ocheto-journey__cta:hover { transform: none; }
+}

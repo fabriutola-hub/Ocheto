@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Instagram, ArrowUpRight } from 'lucide-react';
 import { GALLERY_IMAGES, SOCIAL_LINKS } from '@/data';
+import { useContent } from '@/context/ContentContext';
 
 interface GalleryTile {
   src: string;
@@ -92,20 +93,20 @@ function FeedCtaTile() {
         delay: TILES.length * 0.08,
         ease: [0.16, 1, 0.3, 1] as const,
       }}
-      className="group lg:col-span-2 lg:row-span-1 relative overflow-hidden rounded-2xl lg:rounded-3xl bg-gradient-to-br from-ocheto-green-700 via-ocheto-green-800 to-ocheto-coffee-900 p-5 sm:p-6 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-2xl hover:shadow-ocheto-green-900/30 transition-shadow duration-500"
+      className="group lg:col-span-2 lg:row-span-1 relative overflow-hidden rounded-2xl lg:rounded-3xl bg-ocheto-surface-green p-5 sm:p-6 flex flex-col justify-between cursor-pointer shadow-sm hover:shadow-2xl hover:shadow-ocheto-green-900/30 transition-shadow duration-500"
     >
       {/* Decorative gradient blobs */}
       <div
         className="absolute inset-0 opacity-25 pointer-events-none"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 15% 25%, hsl(42 85% 55%) 0%, transparent 45%), radial-gradient(circle at 85% 80%, hsl(32 60% 60%) 0%, transparent 45%)',
+            'none',
         }}
       />
 
       {/* Subtle grain on the tile */}
       <div
-        className="absolute inset-0 opacity-[0.07] mix-blend-overlay pointer-events-none"
+        className="absolute inset-0 hidden pointer-events-none"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
@@ -141,6 +142,8 @@ function FeedCtaTile() {
 }
 
 export default function Gallery() {
+  const { gallery } = useContent();
+  const tiles = gallery.map((image, index) => ({ src: image.image_url, caption: image.caption || 'Un pequeño momento Ocheto', span: TILES[index % TILES.length].span }));
   return (
     <section
       id="galeria"
@@ -215,7 +218,7 @@ export default function Gallery() {
 
         {/* ============ MASONRY GRID ============ */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 grid-flow-dense auto-rows-[180px] sm:auto-rows-[200px]">
-          {TILES.map((tile, i) => (
+          {tiles.map((tile, i) => (
             <GalleryTile key={i} {...tile} index={i} />
           ))}
           <FeedCtaTile />

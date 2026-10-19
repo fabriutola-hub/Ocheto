@@ -67,7 +67,7 @@ function hexToRgba(hex: string, alpha: number): string {
   const g = parseInt(h.substring(2, 4), 16);
   const b = parseInt(h.substring(4, 6), 16);
   if ([r, g, b].some(Number.isNaN)) {
-    return `rgba(27, 94, 32, ${alpha})`;
+    return `rgba(101, 151, 83, ${alpha})`;
   }
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
@@ -206,7 +206,7 @@ export function ProductCard({
               className="font-fraunces font-black text-lg sm:text-xl tabular-nums leading-none"
               style={{ color: 'hsl(var(--ocheto-green-700))' }}
             >
-              Bs {product.price}
+              {product.price > 0 ? `Bs ${product.price}` : 'Consulta el precio'}
             </span>
             <div className="flex items-center gap-1.5">
               {cartItem ? (
@@ -428,13 +428,13 @@ export function ProductCard({
             >
               <div className="flex items-baseline gap-1.5">
                 <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ocheto-coffee-700/60 font-semibold">
-                  Desde
+                  {product.price > 0 ? 'Desde' : 'Para tu próxima pausa'}
                 </span>
                 <span
                   className="font-fraunces font-black text-3xl sm:text-4xl tabular-nums"
                   style={{ color: 'hsl(var(--ocheto-green-700))' }}
                 >
-                  Bs {product.price}
+                  {product.price > 0 ? `Bs ${product.price}` : 'Consulta el precio'}
                 </span>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -635,7 +635,7 @@ export function ProductCard({
                 className="font-fraunces font-black text-2xl sm:text-[1.7rem] tabular-nums leading-none"
                 style={{ color: 'hsl(var(--ocheto-green-700))' }}
               >
-                Bs {product.price}
+                {product.price > 0 ? `Bs ${product.price}` : 'Consulta el precio'}
               </span>
             </div>
             {showAddToCart && (

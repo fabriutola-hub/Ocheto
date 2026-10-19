@@ -17,7 +17,7 @@ import {
   CalendarHeart,
   type LucideIcon,
 } from 'lucide-react';
-import { LOCATIONS } from '@/data';
+import { useContent } from '@/context/ContentContext';
 import type { Location } from '@/types';
 
 const FEATURE_ICONS: Record<string, LucideIcon> = {
@@ -126,7 +126,7 @@ function LocationCard({ location, index }: LocationCardProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8,36,14,0.3) 0%, rgba(8,36,14,0.05) 40%, rgba(8,36,14,0.88) 100%)',
+              'linear-gradient(180deg, hsl(var(--ocheto-green-950) / 0.3) 0%, hsl(var(--ocheto-green-950) / 0.05) 40%, hsl(var(--ocheto-green-950) / 0.88) 100%)',
           }}
         />
 
@@ -528,9 +528,10 @@ function MapPreview() {
 }
 
 export default function ContactLocations() {
+  const { locations: LOCATIONS } = useContent();
   return (
     <section
-      className="relative w-full overflow-hidden bg-ocheto-green-900 grain-texture section-padding"
+      className="relative w-full overflow-hidden bg-ocheto-surface-green section-padding"
       aria-label="Ubicaciones de Ocheto Coffee en La Paz"
     >
       {/* ===== BACKGROUND DECORATIVE TEXT ===== */}

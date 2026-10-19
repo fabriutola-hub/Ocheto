@@ -6,16 +6,18 @@
 
 @layer base {
   :root {
-    /* ===== Brand: Ocheto Greens (altitude forest) ===== */
-    --ocheto-green-950: 116 32% 7%;
-    --ocheto-green-900: 122 38% 12%;
-    --ocheto-green-800: 122 40% 16%;
-    --ocheto-green-700: 123 62% 20%;
-    --ocheto-green-600: 123 55% 28%;
-    --ocheto-green-500: 124 48% 38%;
-    --ocheto-green-400: 124 42% 52%;
-    --ocheto-green-300: 124 40% 68%;
-    --ocheto-green-100: 120 28% 93%;
+    /* Solid brand backgrounds must match the supplied swatch exactly. */
+    --ocheto-surface-green: #659753;
+    /* ===== Brand: Ocheto green #659753 and tonal variants ===== */
+    --ocheto-green-950: 104.117647 29.059829% 7%;
+    --ocheto-green-900: 104.117647 29.059829% 12%;
+    --ocheto-green-800: 104.117647 29.059829% 28%;
+    --ocheto-green-700: 104.117647 29.059829% 45.882353%;
+    --ocheto-green-600: 104.117647 29.059829% 51%;
+    --ocheto-green-500: 104.117647 29.059829% 57%;
+    --ocheto-green-400: 104.117647 29.059829% 65%;
+    --ocheto-green-300: 104.117647 29.059829% 76%;
+    --ocheto-green-100: 104.117647 29.059829% 93%;
 
     /* ===== Brand: Cream / parchment ===== */
     --ocheto-cream-50: 39 48% 95%;
@@ -47,9 +49,9 @@
     --duration-slow: 700ms;
 
     /* ===== Elevation (green-tinted) ===== */
-    --shadow-soft: 0 4px 20px -4px hsla(122, 40%, 12%, 0.08);
-    --shadow-lift: 0 18px 40px -12px hsla(122, 40%, 12%, 0.18);
-    --shadow-glow: 0 8px 28px hsla(123, 62%, 20%, 0.28);
+    --shadow-soft: 0 4px 20px -4px hsl(var(--ocheto-green-900) / 0.08);
+    --shadow-lift: 0 18px 40px -12px hsl(var(--ocheto-green-900) / 0.18);
+    --shadow-glow: 0 8px 28px hsl(var(--ocheto-green-700) / 0.28);
 
     /* ===== shadcn tokens ===== */
     --background: 39 48% 95%;
@@ -58,7 +60,7 @@
     --card-foreground: 18 42% 7%;
     --popover: 39 50% 97%;
     --popover-foreground: 18 42% 7%;
-    --primary: 123 62% 20%;
+    --primary: var(--ocheto-green-700);
     --primary-foreground: 39 48% 95%;
     --secondary: 38 46% 91%;
     --secondary-foreground: 18 40% 11%;
@@ -70,39 +72,39 @@
     --destructive-foreground: 39 48% 95%;
     --border: 36 32% 84%;
     --input: 36 32% 84%;
-    --ring: 123 62% 20%;
+    --ring: var(--ocheto-green-700);
     --radius: 0.875rem;
 
     --sidebar-background: 39 48% 95%;
     --sidebar-foreground: 18 42% 7%;
-    --sidebar-primary: 123 62% 20%;
+    --sidebar-primary: var(--ocheto-green-700);
     --sidebar-primary-foreground: 39 48% 95%;
     --sidebar-accent: 38 46% 91%;
     --sidebar-accent-foreground: 18 40% 11%;
     --sidebar-border: 36 32% 84%;
-    --sidebar-ring: 123 62% 20%;
+    --sidebar-ring: var(--ocheto-green-700);
   }
 
   .dark {
-    --background: 116 32% 7%;
+    --background: var(--ocheto-green-950);
     --foreground: 39 48% 95%;
-    --card: 122 38% 12%;
+    --card: var(--ocheto-green-900);
     --card-foreground: 39 48% 95%;
-    --popover: 122 38% 12%;
+    --popover: var(--ocheto-green-900);
     --popover-foreground: 39 48% 95%;
-    --primary: 124 42% 52%;
-    --primary-foreground: 116 32% 7%;
-    --secondary: 122 35% 16%;
+    --primary: var(--ocheto-green-700);
+    --primary-foreground: var(--ocheto-green-950);
+    --secondary: var(--ocheto-green-900);
     --secondary-foreground: 39 48% 95%;
-    --muted: 122 35% 16%;
+    --muted: var(--ocheto-green-900);
     --muted-foreground: 38 18% 68%;
     --accent: 32 58% 58%;
     --accent-foreground: 18 40% 11%;
     --destructive: 348 58% 48%;
     --destructive-foreground: 39 48% 95%;
-    --border: 122 30% 18%;
-    --input: 122 30% 18%;
-    --ring: 124 42% 52%;
+    --border: var(--ocheto-green-800);
+    --input: var(--ocheto-green-800);
+    --ring: var(--ocheto-green-700);
   }
 }
 
@@ -541,6 +543,157 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+}
+
+/* ===== Ocheto welcome: parchment, ceramic and the little barista ===== */
+.ocheto-welcome {
+  color: hsl(var(--ocheto-green-700));
+  background: #F8F5ED;
+  touch-action: none;
+}
+
+.ocheto-welcome__paper {
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23948569' opacity='.13' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.ocheto-welcome__layout {
+  padding: max(16px, env(safe-area-inset-top)) clamp(20px, 5vw, 64px) max(22px, env(safe-area-inset-bottom));
+}
+
+.ocheto-welcome__header {
+  max-width: 1280px;
+  min-height: 78px;
+}
+
+.ocheto-welcome__eyebrow {
+  width: 220px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6B7962;
+}
+
+.ocheto-welcome__eyebrow:last-child {
+  text-align: right;
+}
+
+.ocheto-welcome__brand {
+  width: 88px;
+  height: 78px;
+  overflow: hidden;
+}
+
+.ocheto-welcome__brand img {
+  top: -16px;
+  left: -8px;
+  filter: brightness(0) saturate(100%) invert(24%) sepia(21%) saturate(904%) hue-rotate(88deg) brightness(91%) contrast(86%);
+}
+
+.ocheto-welcome__illustration {
+  max-width: 480px;
+  height: clamp(154px, calc(100svh - 365px), 360px);
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.ocheto-welcome__title {
+  margin: 0;
+  font-size: clamp(30px, 4.8vw, 44px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.ocheto-welcome__title span {
+  color: hsl(var(--ocheto-green-700));
+}
+
+.ocheto-welcome__handwritten {
+  margin-top: 10px;
+  color: #9B7552;
+  font-size: clamp(23px, 3vw, 28px);
+  line-height: 1.2;
+  transform: rotate(-4deg);
+}
+
+.ocheto-welcome__progress {
+  margin-top: 25px;
+  width: 240px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.ocheto-welcome__segment {
+  width: 42px;
+  height: 3px;
+  background: #E1E5D8;
+}
+
+.ocheto-welcome__segment > span {
+  background: hsl(var(--ocheto-green-700));
+}
+
+.ocheto-welcome__step {
+  top: 18px;
+  color: #63715C;
+  font-size: 11px;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+}
+
+.ocheto-welcome__footer {
+  min-height: 34px;
+  padding-top: 12px;
+  color: #7B806E;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 639px) {
+  .ocheto-welcome__header {
+    justify-content: center;
+  }
+}
+
+@media (max-height: 540px) {
+  .ocheto-welcome__layout {
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+  .ocheto-welcome__header {
+    min-height: 52px;
+  }
+  .ocheto-welcome__brand {
+    width: 62px;
+    height: 54px;
+  }
+  .ocheto-welcome__brand img {
+    width: 72px;
+    height: 72px;
+    top: -11px;
+    left: -5px;
+  }
+  .ocheto-welcome__illustration {
+    height: clamp(72px, calc(100svh - 260px), 220px);
+  }
+  .ocheto-welcome__title {
+    font-size: 26px;
+  }
+  .ocheto-welcome__handwritten {
+    font-size: 21px;
+    margin-top: 6px;
+  }
+  .ocheto-welcome__progress {
+    margin-top: 14px;
+    height: 36px;
+  }
+  .ocheto-welcome__footer {
+    min-height: 22px;
+    padding-top: 4px;
   }
 }
 

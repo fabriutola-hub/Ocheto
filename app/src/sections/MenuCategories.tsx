@@ -13,7 +13,8 @@ import {
   ArrowUpRight,
   type LucideIcon,
 } from 'lucide-react';
-import { CATEGORIES, PRODUCTS } from '@/data';
+import { CATEGORIES } from '@/data';
+import { useContent } from '@/context/ContentContext';
 
 type CategoryKey =
   | 'cafe'
@@ -111,6 +112,7 @@ interface CategoryCardProps {
 }
 
 function CategoryCard({ id, number, variant = 'small' }: CategoryCardProps) {
+  const { products: PRODUCTS } = useContent();
   const Icon = CATEGORY_ICONS[id];
   const image = CATEGORY_IMAGES[id];
   const category = CATEGORIES[id];

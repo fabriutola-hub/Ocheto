@@ -14,7 +14,8 @@ import {
   Send,
   Heart,
 } from 'lucide-react';
-import { SOCIAL_LINKS, LOCATIONS } from '@/data';
+import { SOCIAL_LINKS } from '@/data';
+import { useContent } from '@/context/ContentContext';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -35,6 +36,7 @@ const navLinks = [
   { label: 'Menú', to: '/menu' },
   { label: 'Tienda', to: '/tienda' },
   { label: 'Nosotros', to: '/nosotros' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Contacto', to: '/contacto' },
 ];
 
@@ -49,6 +51,7 @@ const marqueeWords = [
 ];
 
 export default function Footer() {
+  const { locations: LOCATIONS } = useContent();
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -63,7 +66,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative w-full overflow-hidden grain-texture bg-ocheto-green-900 text-ocheto-cream-50"
+      className="relative w-full overflow-hidden bg-ocheto-surface-green text-ocheto-cream-50"
     >
       {/* ===== TORN EDGE (TOP) — 3 layered SVG paths ===== */}
       <div className="torn-edge-top pointer-events-none">
@@ -110,7 +113,7 @@ export default function Footer() {
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[60rem] h-[30rem] opacity-30 pointer-events-none z-0"
         style={{
           background:
-            'radial-gradient(ellipse at top, hsl(var(--ocheto-caramel-500) / 0.25) 0%, transparent 60%)',
+            'none',
         }}
       />
 
@@ -386,7 +389,7 @@ export default function Footer() {
         {/* ===== MARQUEE STRIP ===== */}
         <motion.div
           {...fadeInUp}
-          className="relative -mx-5 sm:-mx-8 lg:-mx-12 xl:-mx-16 mb-12 py-5 border-y border-ocheto-cream-50/10 bg-ocheto-green-950/40 overflow-hidden"
+          className="relative -mx-5 sm:-mx-8 lg:-mx-12 xl:-mx-16 mb-12 py-5 border-y border-ocheto-cream-50/10 bg-ocheto-surface-green overflow-hidden"
         >
           <div className="marquee">
             <div className="marquee-track">
@@ -444,6 +447,8 @@ export default function Footer() {
             <span className="hover:text-ocheto-cream-50 transition-colors cursor-pointer">Privacidad</span>
             <span>·</span>
             <span className="hover:text-ocheto-cream-50 transition-colors cursor-pointer">Términos</span>
+            <span>·</span>
+            <Link to="/admin" className="hover:text-ocheto-cream-50 transition-colors">Administración</Link>
           </div>
         </motion.div>
       </div>

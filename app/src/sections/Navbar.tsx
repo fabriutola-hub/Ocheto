@@ -13,6 +13,7 @@ const navLinks: readonly NavLinkItem[] = [
   { label: 'Menú', to: '/menu' },
   { label: 'Tienda', to: '/tienda' },
   { label: 'Nosotros', to: '/nosotros' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Contacto', to: '/contacto' },
 ];
 
@@ -84,7 +85,7 @@ export default function Navbar() {
               className="h-12 sm:h-14 md:h-14 lg:h-16 w-auto object-contain"
               style={{
                 filter: solid
-                  ? 'drop-shadow(0 2px 6px rgba(27,94,32,0.18))'
+                  ? 'brightness(0) saturate(100%) invert(52%) sepia(21%) saturate(986%) hue-rotate(54deg) brightness(96%) contrast(86%)'
                   : 'brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,0.4))',
                 transition: 'filter 0.5s ease',
               }}
@@ -92,7 +93,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden md:flex items-center">
+          <ul className="hidden lg:flex items-center">
             {navLinks.map((link, i) => (
               <motion.li
                 key={link.to}
@@ -136,11 +137,11 @@ export default function Navbar() {
           </ul>
 
           {/* Right cluster — desktop */}
-          <div className="hidden md:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center gap-0.5">
             <NavIcon label="Buscar" solid={solid}>
               <Search className="w-[1.15rem] h-[1.15rem] lg:w-5 lg:h-5" strokeWidth={1.8} />
             </NavIcon>
-            <NavIcon label="Mi cuenta" href="#cuenta" solid={solid}>
+            <NavIcon label="Administración" href="/admin" solid={solid}>
               <User className="w-[1.15rem] h-[1.15rem] lg:w-5 lg:h-5" strokeWidth={1.8} />
             </NavIcon>
             <button
@@ -165,7 +166,7 @@ export default function Navbar() {
           </div>
 
           {/* Right cluster — mobile: cart + hamburger */}
-          <div className="flex md:hidden items-center gap-0.5 relative z-[60]">
+          <div className="flex lg:hidden items-center gap-0.5 relative z-[60]">
             <button
               type="button"
               onClick={() => setIsOpen(true)}
@@ -223,7 +224,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 md:hidden bg-[hsl(var(--ocheto-coffee-900))]/35 backdrop-blur-sm"
+            className="fixed inset-0 z-40 lg:hidden bg-[hsl(var(--ocheto-coffee-900))]/35 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden
           >

@@ -33,7 +33,7 @@ const BENEFITS: Benefit[] = [
     icon: Leaf,
     title: 'Empaque sostenible',
     detail: 'Bolsas reciclables y compostables',
-    color: '#1B5E20',
+    color: '#659753',
   },
   {
     icon: RotateCcw,
@@ -378,12 +378,12 @@ export default function ShopShipping() {
             {/* Trust card */}
             <motion.div
               variants={fadeUp}
-              className="relative p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-ocheto-green-700 via-ocheto-green-800 to-ocheto-green-900 text-ocheto-cream-50 overflow-hidden shadow-xl shadow-ocheto-green-900/25"
+              className="relative p-6 sm:p-7 rounded-3xl bg-ocheto-surface-green text-ocheto-cream-50 overflow-hidden shadow-xl shadow-ocheto-green-900/25"
             >
               {/* Decorative grain pattern */}
               <div
                 aria-hidden
-                className="absolute inset-0 opacity-[0.08] pointer-events-none"
+                className="absolute inset-0 hidden pointer-events-none"
                 style={{
                   backgroundImage: 'url(/assets/grain.png)',
                   backgroundSize: '200px 200px',
@@ -396,7 +396,7 @@ export default function ShopShipping() {
                 className="absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(circle, hsl(var(--ocheto-gold-500) / 0.4) 0%, transparent 70%)',
+                    'none',
                 }}
               />
 
@@ -419,7 +419,7 @@ export default function ShopShipping() {
 
                 <div className="mt-5 flex items-center gap-3">
                   <div className="flex -space-x-2">
-                    {['#E8B923', '#D4A574', '#1B5E20'].map((c, i) => (
+                    {['#E8B923', '#D4A574', '#659753'].map((c, i) => (
                       <div
                         key={i}
                         className="w-8 h-8 rounded-full border-2 border-ocheto-green-900 flex items-center justify-center text-[10px] font-black"
@@ -500,12 +500,12 @@ export default function ShopShipping() {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(115deg, rgba(8,36,14,0.94) 0%, rgba(14,52,24,0.88) 50%, rgba(18,66,30,0.86) 100%)',
+                  'var(--ocheto-surface-green)',
               }}
             />
             <div
               aria-hidden
-              className="absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none"
+              className="absolute inset-0 hidden pointer-events-none"
               style={{
                 backgroundImage: 'url(/assets/grain.png)',
                 backgroundSize: '320px 320px',

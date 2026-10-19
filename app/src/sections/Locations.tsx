@@ -17,7 +17,7 @@ import {
   CalendarHeart,
   type LucideIcon,
 } from 'lucide-react';
-import { LOCATIONS } from '@/data';
+import { useContent } from '@/context/ContentContext';
 import type { Location } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -124,7 +124,7 @@ function LocationCard({ location, index }: LocationCardProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8,36,14,0.25) 0%, rgba(8,36,14,0.05) 40%, rgba(8,36,14,0.85) 100%)',
+              'linear-gradient(180deg, hsl(var(--ocheto-green-950) / 0.25) 0%, hsl(var(--ocheto-green-950) / 0.05) 40%, hsl(var(--ocheto-green-950) / 0.85) 100%)',
           }}
         />
 
@@ -494,11 +494,12 @@ function PinMarker({ x, y, label, delay, isInView }: PinMarkerProps) {
 }
 
 export default function Locations() {
+  const { locations: LOCATIONS } = useContent();
   return (
     <section
       id="locations"
       className={cn(
-        'relative w-full overflow-hidden bg-ocheto-green-900 grain-texture section-padding'
+        'relative w-full overflow-hidden bg-ocheto-surface-green section-padding'
       )}
       aria-label="Nuestras ubicaciones en La Paz"
     >

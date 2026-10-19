@@ -73,7 +73,7 @@ const STATS = [
     icon: Coffee,
     label: 'Tostado semanal',
     detail: 'Cada lunes',
-    color: '#1B5E20',
+    color: '#659753',
   },
   {
     icon: Sparkles,
@@ -443,7 +443,7 @@ export default function ShopHero() {
       </div>
 
       {/* ===== Bottom Stats Strip ===== */}
-      <div className="relative z-10 bg-gradient-to-r from-ocheto-green-950 via-ocheto-green-900 to-ocheto-green-950 text-ocheto-cream-50">
+      <div className="relative z-10 bg-ocheto-surface-green text-ocheto-cream-50">
         <div className="container-ocheto py-5 sm:py-6">
           <motion.div
             initial="hidden"

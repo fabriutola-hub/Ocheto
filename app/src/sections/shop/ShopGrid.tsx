@@ -11,7 +11,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { PRODUCTS } from '@/data';
+import { useContent } from '@/context/ContentContext';
 import ProductCard from '@/shared/ProductCard';
 import { cn } from '@/lib/utils';
 
@@ -59,6 +59,7 @@ const headerVariants: Variants = {
 };
 
 export default function ShopGrid() {
+  const { products: PRODUCTS } = useContent();
   const [filter, setFilter] = useState<FilterKey>('all');
   const [sort, setSort] = useState<SortKey>('featured');
   const [sortOpen, setSortOpen] = useState(false);
@@ -72,7 +73,7 @@ export default function ShopGrid() {
   // Base collection: shop products (beans + merch)
   const baseProducts = useMemo(
     () => PRODUCTS.filter((p) => p.category === 'beans' || p.category === 'merch'),
-    [],
+    [PRODUCTS],
   );
 
   // Filter

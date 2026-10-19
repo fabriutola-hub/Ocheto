@@ -90,7 +90,7 @@ export default function AboutHero() {
   return (
     <section
       id="about-hero"
-      className="relative w-full min-h-screen overflow-hidden bg-ocheto-green-950 isolate"
+      className="relative w-full min-h-screen overflow-hidden bg-ocheto-surface-green isolate"
     >
       {/* ===== BACKGROUND IMAGE WITH PARALLAX ===== */}
       <motion.div
@@ -113,7 +113,7 @@ export default function AboutHero() {
         className="absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(180deg, hsl(var(--ocheto-green-950) / 0.85) 0%, hsl(var(--ocheto-green-900) / 0.72) 45%, hsl(var(--ocheto-green-950) / 0.92) 100%)',
+            'var(--ocheto-surface-green)',
         }}
       />
       <div
@@ -121,7 +121,7 @@ export default function AboutHero() {
         className="absolute inset-0 z-[1]"
         style={{
           background:
-            'radial-gradient(ellipse 70% 60% at 50% 30%, hsl(var(--ocheto-gold-500) / 0.18) 0%, transparent 60%)',
+            'none',
         }}
       />
       <div
@@ -129,14 +129,14 @@ export default function AboutHero() {
         className="absolute inset-0 z-[1]"
         style={{
           background:
-            'radial-gradient(circle at 85% 80%, hsl(var(--ocheto-caramel-500) / 0.18) 0%, transparent 55%)',
+            'none',
         }}
       />
 
       {/* ===== GRAIN TEXTURE ===== */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[2] opacity-[0.18] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 z-[2] hidden"
       >
         <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
           <filter id="aboutHeroGrain">

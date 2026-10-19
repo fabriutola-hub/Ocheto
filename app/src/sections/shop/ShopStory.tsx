@@ -43,7 +43,7 @@ const STATS: StatDef[] = [
     value: '100%',
     label: 'Calidad',
     detail: 'Ingredientes seleccionados',
-    color: '#1B5E20',
+    color: '#659753',
   },
   {
     icon: Flame,
@@ -113,7 +113,7 @@ export default function ShopStory() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(20,40,20,0.0) 0%, rgba(20,40,20,0.05) 50%, rgba(20,40,20,0.5) 100%)',
+                      'linear-gradient(180deg, hsl(var(--ocheto-green-900) / 0.0) 0%, hsl(var(--ocheto-green-900) / 0.05) 50%, hsl(var(--ocheto-green-900) / 0.5) 100%)',
                   }}
                 />
                 {/* Origin caption */}
@@ -209,7 +209,7 @@ export default function ShopStory() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      'radial-gradient(circle at center, transparent 30%, rgba(20,40,20,0.2) 100%)',
+                      'radial-gradient(circle at center, transparent 30%, hsl(var(--ocheto-green-900) / 0.2) 100%)',
                   }}
                 />
               </motion.div>

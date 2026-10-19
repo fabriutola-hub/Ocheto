@@ -6,6 +6,7 @@ import MenuGrid from '@/sections/menu/MenuGrid';
 import MenuCTA from '@/sections/menu/MenuCTA';
 import { PRODUCTS } from '@/data';
 import type { Product } from '@/types';
+import { useContent } from '@/context/ContentContext';
 
 export type MenuCategoryFilter =
   | 'all'
@@ -17,26 +18,27 @@ export type MenuCategoryFilter =
   | 'especialidades'
   | 'beans';
 
-export function getFilteredProducts(filter: MenuCategoryFilter): Product[] {
-  if (filter === 'all') return PRODUCTS;
+export function getFilteredProducts(filter: MenuCategoryFilter, products: Product[] = PRODUCTS): Product[] {
+  if (filter === 'all') return products;
   if (filter === 'beans') {
-    return PRODUCTS.filter((p) => p.category === 'beans' || p.category === 'merch');
+    return products.filter((p) => p.category === 'beans' || p.category === 'merch');
   }
-  return PRODUCTS.filter((p) => p.category === filter);
+  return products.filter((p) => p.category === filter);
 }
 
-export function getFeaturedProduct(filter: MenuCategoryFilter): Product {
-  const list = getFilteredProducts(filter);
+export function getFeaturedProduct(filter: MenuCategoryFilter, products: Product[] = PRODUCTS): Product | undefined {
+  const list = getFilteredProducts(filter, products);
   return (
-    list.find((p) => p.bestseller) ?? list[0] ?? PRODUCTS[0]
+    list.find((p) => p.bestseller) ?? list[0]
   );
 }
 
 export default function Menu() {
+  const { products } = useContent();
   const [activeCategory, setActiveCategory] = useState<MenuCategoryFilter>('all');
   const featuredProduct = useMemo(
-    () => getFeaturedProduct(activeCategory),
-    [activeCategory],
+    () => getFeaturedProduct(activeCategory, products),
+    [activeCategory, products],
   );
 
   return (
