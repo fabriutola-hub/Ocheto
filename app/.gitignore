@@ -16,6 +16,9 @@ playwright-report/
 *.local
 .vercel/
 supabase/.temp/
+.agents/skills/
+.claude/skills/
+agent/skills/
 .env
 .env.*
 !.env.example
