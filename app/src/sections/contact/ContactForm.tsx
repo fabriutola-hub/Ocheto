@@ -18,7 +18,7 @@ import {
   ChevronDown,
   Heart,
 } from 'lucide-react';
-import { SOCIAL_LINKS, WHATSAPP_PHONE } from '@/data';
+import { SOCIAL_LINKS, CONTACT_PHONE } from '@/data';
 import { requireSupabase } from '@/lib/supabase';
 
 const HEADER_EASE = [0.16, 1, 0.3, 1] as const;
@@ -866,7 +866,7 @@ export default function ContactForm() {
                         WhatsApp
                       </div>
                       <div className="text-ocheto-coffee-900 font-semibold text-sm sm:text-base group-hover:text-[#1da851] transition-colors">
-                        {WHATSAPP_PHONE}
+                        {CONTACT_PHONE}
                       </div>
                     </div>
                     <ArrowUpRight
