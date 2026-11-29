@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
+import { SOCIAL_LINKS } from '@/data';
 import { cn } from '@/lib/utils';
 
 interface Benefit {
@@ -467,7 +468,7 @@ export default function ShopShipping() {
                 </p>
 
                 <a
-                  href="https://wa.me/59170123456"
+                  href={SOCIAL_LINKS.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ocheto-green-700 hover:bg-ocheto-green-600 text-ocheto-cream-50 font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-300 group"

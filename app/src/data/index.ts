@@ -1,5 +1,7 @@
 import type { Product, MenuItem, Testimonial, TeamMember, Location } from '@/types';
 
+export const WHATSAPP_PHONE = '+591 63172223';
+
 export const CATEGORIES = {
   cafe: {
     id: 'cafe',
@@ -1062,7 +1064,7 @@ export const LOCATIONS: Location[] = [
       { day: 'Domingo', time: 'Cerrado' },
     ],
     phone: '+591 2 1234567',
-    whatsapp: '+591 70123456',
+    whatsapp: WHATSAPP_PHONE,
     mapUrl: 'https://maps.app.goo.gl/ydFxoYZ62uN4Ze6X6',
     image: '/assets/tienda-centro-calle-federico.jpg',
     features: ['WiFi', 'Para llevar', 'Terraza', 'Eventos'],
@@ -1078,7 +1080,7 @@ export const LOCATIONS: Location[] = [
       { day: 'Domingo', time: 'Cerrado' },
     ],
     phone: '+591 2 7654321',
-    whatsapp: '+591 70987654',
+    whatsapp: WHATSAPP_PHONE,
     mapUrl: 'https://maps.app.goo.gl/m4yGhhsWZDpnZ7UG8',
     image: '/assets/tienda-illampu.png',
     features: ['WiFi', 'Coworking', 'Catering', 'Pet-friendly'],
@@ -1094,7 +1096,7 @@ export const LOCATIONS: Location[] = [
       { day: 'Domingo', time: 'Cerrado' },
     ],
     phone: '+591 2 3456789',
-    whatsapp: '+591 70345678',
+    whatsapp: WHATSAPP_PHONE,
     mapUrl: 'https://maps.app.goo.gl/XgdtJn951fQjiXVS8',
     image: '/assets/tienda-calle-oruro.jpg',
     features: ['WiFi', 'Para llevar', 'Terraza', 'Pet-friendly'],
@@ -1154,5 +1156,5 @@ export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/p/Ocheto-100064789863240/',
   instagram: 'https://www.instagram.com/ocheto2020/',
   tiktok: 'https://www.tiktok.com/@ochetocoffee',
-  whatsapp: 'https://wa.me/59170123456',
+  whatsapp: `https://wa.me/${WHATSAPP_PHONE.replace(/\D/g, '')}`,
 };
